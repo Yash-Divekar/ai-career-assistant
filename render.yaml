@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ai-career-assistant
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-1.5-flash
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./career_assistant.db
+      - key: SECRET_KEY
+        generateValue: true
+    healthCheckPath: /health
